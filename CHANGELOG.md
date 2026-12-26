@@ -4,6 +4,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+### Cambiado
+- Rediseño visual: paño verde, tantos con efecto tiza, botones más grandes, menos texto y fichas con el valor de cada canto.
+
 ## [1.0.0]
 
 ### Agregado
