@@ -61,13 +61,3 @@ Volver a [[00-indice]]. Reglas: [[01-reglas-y-fuentes]].
 ## ADR-009: Diseño para una mano
 
 **Decisión.** Botones de 56 px o más, los cantos en la parte baja de la pantalla, hojas inferiores en vez de menús, campos de texto de 16 px o más para que iOS no haga zoom, pantalla encendida con Wake Lock y respeto de las zonas seguras. Tema oscuro único.
-
-## ADR-014: Interfaz con poco texto y objetivos táctiles grandes
-
-**Contexto.** La primera versión funciona pero tiene aspecto de prototipo: mucho texto, controles pequeños y poca jerarquía. Se usa en mesas reales, con una mano.
-
-**Decisión.** Fondo de paño verde con relieve y botones con sombra de "presión". Tantos con efecto tiza mediante un filtro SVG aplicado al grupo completo de trazos. Cada canto se muestra como ficha con su valor en grande. El resultado se elige con dos botones del color de cada equipo que ya muestran los puntos. Las explicaciones quedan tras el botón de información, abiertas por defecto en inglés. Los botones principales miden 64 px o más.
-
-**Alternativas.** Librería de componentes (agrega dependencias y compilación sin necesidad). Ilustraciones de cartas (peso y mantenimiento sin beneficio para anotar).
-
-**Consecuencias.** El filtro no puede aplicarse a cada trazo por separado: un trazo horizontal o vertical tiene alto o ancho cero y WebKit no lo dibuja. Se aplica al grupo. La lógica de puntaje no cambia.
