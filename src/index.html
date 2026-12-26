@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Anotador de Truco</title>
   <meta name="description" content="Anotador de truco argentino. Funciona sin internet.">
-  <meta name="theme-color" content="#0f1f17">
+  <meta name="theme-color" content="#4a2d12">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Truco">
@@ -17,48 +18,81 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <!-- Biblioteca de dibujos reutilizables (trazo de tiza) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="tiza" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="r"/>
+        <feDisplacementMap in="SourceGraphic" in2="r" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+    <symbol id="i-deshacer" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></symbol>
+    <!-- Palos de la baraja española -->
+    <symbol id="i-oro" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7"/><path d="M16 13v6M13 16h6"/></symbol>
+    <symbol id="i-espada" viewBox="0 0 32 32"><path d="M16 3v19M12 22h8M16 22v7M13 8l3-5 3 5"/></symbol>
+    <symbol id="i-flor" viewBox="0 0 32 32"><circle cx="16" cy="16" r="3"/><path d="M16 13c-4-6 4-10 0-10s-4 4 0 10zM19 16c6-4 10 4 10 0s-4-4-10 0zM16 19c4 6-4 10 0 10s4-4 0-10zM13 16c-6 4-10-4-10 0s4 4 10 0z"/></symbol>
+    <!-- Filete porteño: guarda simple, simétrica -->
+    <symbol id="i-filete" viewBox="0 0 200 28">
+      <path d="M100 7l7 7-7 7-7-7z"/>
+      <path d="M93 14C80 14 76 5 64 7 52 9 52 21 62 20c7-1 7-9 1-9"/>
+      <path d="M107 14c13 0 17-9 29-7 12 2 12 14 2 13-7-1-7-9-1-9"/>
+      <path d="M57 14H14M143 14h43"/>
+      <path d="M14 14c-6 0-8-5-5-7M186 14c6 0 8-5 5-7"/>
+    </symbol>
+  </svg>
+
   <div id="app">
-    <header class="top">
-      <div class="lang" role="group" aria-label="Idioma / Language">
-        <button type="button" data-act="lang" data-lang="es" aria-label="Español">ES</button>
-        <button type="button" data-act="lang" data-lang="en" aria-label="English">EN</button>
-      </div>
-      <div class="top-actions">
-        <button type="button" id="btn-undo" class="icon" data-act="undo" data-i18n-label="undo">↶</button>
-        <button type="button" class="icon" data-act="guide" data-i18n-label="guide">?</button>
-        <button type="button" class="icon" data-act="menu" data-i18n-label="menu">☰</button>
-      </div>
-    </header>
+    <div class="marco">
+      <div class="tablero">
 
-    <main class="teams">
-      <section class="team t0" data-team="0">
-        <input class="name" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" data-i18n-label="teamName">
-        <div class="score"><span class="num">0</span><span class="phase"></span></div>
-        <div class="tally"></div>
-        <button type="button" class="plus" data-act="plus" data-team="0" data-i18n-label="plus1">+1</button>
-      </section>
-      <section class="team t1" data-team="1">
-        <input class="name" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" data-i18n-label="teamName">
-        <div class="score"><span class="num">0</span><span class="phase"></span></div>
-        <div class="tally"></div>
-        <button type="button" class="plus" data-act="plus" data-team="1" data-i18n-label="plus1">+1</button>
-      </section>
-    </main>
+        <header class="barra">
+          <div class="idioma" role="group" aria-label="Idioma / Language">
+            <button type="button" data-act="lang" data-lang="es" aria-label="Español">ES</button>
+            <button type="button" data-act="lang" data-lang="en" aria-label="English">EN</button>
+          </div>
+          <div class="barra-acciones">
+            <button type="button" id="btn-undo" class="redondo" data-act="undo" data-i18n-label="undo"><svg class="ico"><use href="#i-deshacer"/></svg></button>
+            <button type="button" class="redondo" data-act="menu" data-i18n-label="menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+          </div>
+        </header>
 
-    <nav class="actions">
-      <button type="button" class="call" data-act="open" data-sheet="envido" data-i18n="envido">Envido</button>
-      <button type="button" class="call" data-act="open" data-sheet="truco" data-i18n="truco">Truco</button>
-      <button type="button" class="call" id="btn-flor" data-act="open" data-sheet="flor" data-i18n="flor" hidden>Flor</button>
-    </nav>
+        <svg class="filete" aria-hidden="true"><use href="#i-filete"/></svg>
+
+        <main class="equipos">
+          <section class="team t0">
+            <input class="name" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" data-i18n-label="teamName">
+            <div class="puntos"><span class="num">0</span></div>
+            <div class="fase"></div>
+            <div class="tantos"></div>
+            <button type="button" class="mas" data-act="plus" data-team="0" data-i18n-label="plus">+1</button>
+          </section>
+          <section class="team t1">
+            <input class="name" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" data-i18n-label="teamName">
+            <div class="puntos"><span class="num">0</span></div>
+            <div class="fase"></div>
+            <div class="tantos"></div>
+            <button type="button" class="mas" data-act="plus" data-team="1" data-i18n-label="plus">+1</button>
+          </section>
+        </main>
+
+        <nav class="cantos">
+          <button type="button" class="canto" data-act="open" data-sheet="envido"><svg class="ico palo"><use href="#i-oro"/></svg><span>Envido</span></button>
+          <button type="button" class="canto" data-act="open" data-sheet="truco"><svg class="ico palo"><use href="#i-espada"/></svg><span>Truco</span></button>
+          <button type="button" class="canto" id="btn-flor" data-act="open" data-sheet="flor" hidden><svg class="ico palo"><use href="#i-flor"/></svg><span>Flor</span></button>
+        </nav>
+      </div>
+    </div>
   </div>
 
-  <div id="scrim" hidden></div>
-  <div id="sheet" role="dialog" aria-modal="true" hidden>
-    <div class="grab"></div>
-    <div id="sheet-body"></div>
+  <div id="velo" hidden></div>
+  <div id="hoja" role="dialog" aria-modal="true" hidden>
+    <div id="hoja-cuerpo"></div>
   </div>
   <div id="winner" role="alertdialog" aria-modal="true" hidden></div>
-  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="aviso" role="status" aria-live="polite"></div>
 
   <script src="js/scoring.js"></script>
   <script src="js/i18n.js"></script>

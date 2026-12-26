@@ -58,7 +58,7 @@ async function run(name, type, device) {
   // La guía está en la barra superior o dentro del menú según la versión de la interfaz.
   if (!(await page.locator('[data-act="guide"]').first().isVisible())) await page.click('[data-act="menu"]');
   await page.click('[data-act="guide"]');
-  const guide = await page.locator('#sheet-body').innerText();
+  const guide = await page.locator('#hoja-cuerpo').innerText();
   ok(/Falta envido/.test(guide) && /leader/i.test(guide), 'guía en inglés con nombres de cantos en español');
   await page.click('[data-act="close"]');
 

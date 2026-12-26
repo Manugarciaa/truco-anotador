@@ -4,7 +4,7 @@ const CACHE = 'truco-anotador-__BUILD__';
 const ASSETS = [
   './', 'index.html', 'css/styles.css', 'js/scoring.js', 'js/i18n.js', 'js/app.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
-  'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
+  'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'fonts/caveat-latin.woff2',
 ];
 
 self.addEventListener('install', (event) => {
