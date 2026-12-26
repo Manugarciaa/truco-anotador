@@ -61,3 +61,13 @@ Volver a [[00-indice]]. Reglas: [[01-reglas-y-fuentes]].
 ## ADR-009: Diseño para una mano
 
 **Decisión.** Botones de 56 px o más, los cantos en la parte baja de la pantalla, hojas inferiores en vez de menús, campos de texto de 16 px o más para que iOS no haga zoom, pantalla encendida con Wake Lock y respeto de las zonas seguras. Tema oscuro único.
+
+## ADR-014: Pizarra de almacén con guiños argentinos
+
+**Contexto.** La primera versión funciona pero tiene aspecto de prototipo. Se usa en mesas reales, con una mano, y se eligió la dirección de la pizarra entre cinco propuestas.
+
+**Decisión.** Diseño propio, sin partir de código visual anterior: marco de madera, pizarra con grano, números y textos a tiza en Caveat, tantos con efecto de tiza y botones con doble línea. Los guiños argentinos son discretos: celeste y amarillo sol para los equipos, una guarda de filete porteño bajo la barra, los palos de la baraja española en los botones (oro para el envido, espada para el truco, flor para la flor) y el texto en voseo. La tipografía se incluye en la aplicación para que funcione sin conexión. Las explicaciones usan la tipografía del sistema para leerse bien.
+
+**Alternativas.** Ornamentos en las cuatro esquinas (se solapaban con los controles y recargaban). Cargar la fuente desde internet (rompe el uso sin conexión). Librería de componentes (dependencias y compilación sin necesidad).
+
+**Consecuencias.** El filtro de tiza se aplica al grupo completo de trazos: un trazo recto tiene alto o ancho cero y WebKit no lo dibuja si se filtra por separado. Con flor activada, los tres botones inferiores pasan a disposición vertical para no desbordar. La lógica de puntaje no cambia.

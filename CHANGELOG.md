@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+### Cambiado
+- Nueva interfaz: pizarra de almacén con marco de madera, tiza, filete porteño y palos de la baraja española. Textos en voseo.
+- La tipografía Caveat (licencia OFL) se incluye en la aplicación.
+
 ## [1.0.0]
 
 ### Agregado
