@@ -1,0 +1,17 @@
+# Sistema y editores
+.DS_Store
+.obsidian/
+.vscode/
+.idea/
+
+# Dependencias y salidas
+node_modules/
+dist/
+test-results/
+*.bundle
+
+# Herramientas de asistencia: nunca se versionan
+.claude/
+CLAUDE.md
+.planning/
+graphify-out/

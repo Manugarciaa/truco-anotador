@@ -1,0 +1,55 @@
+name: Deploy
+
+# Publica en GitHub Pages cuando main cambia. También permite republicar manualmente
+# cualquier etiqueta o commit anterior (reversión rápida): Actions → Deploy → Run workflow.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Etiqueta, rama o commit a publicar (ej. v1.0.0)"
+        required: true
+        default: main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pruebas unitarias (puerta de seguridad)
+        run: node --test "tests/unit/**/*.test.js"
+      - name: Armar el sitio
+        run: |
+          mkdir dist
+          cp -R src/. dist/
+          sed -i "s/__BUILD__/${GITHUB_SHA::8}/" dist/sw.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,16 @@
+{
+  "name": "truco-anotador",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Anotador de Truco argentino (PWA sin servidor, sin cuentas)",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test \"tests/unit/**/*.test.js\"",
+    "test:e2e": "node tests/e2e/e2e.mjs",
+    "test:all": "npm test && npm run test:e2e",
+    "backup": "sh scripts/backup.sh",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "engines": { "node": ">=22" },
+  "devDependencies": { "playwright": "^1.66.1" }
+}

@@ -1,0 +1,16 @@
+#!/bin/sh
+# 1) Sin commits directos en main (salvo el primero del repositorio).
+# 2) Sin archivos de herramientas de asistencia.
+# 3) Las pruebas unitarias deben pasar.
+if git rev-parse --verify HEAD >/dev/null 2>&1; then
+  branch=$(git symbolic-ref --short HEAD 2>/dev/null)
+  if [ "$branch" = "main" ]; then
+    echo "✗ No se commitea directo en main. Creá una rama (feature/..., fix/...) y entrá por Pull Request." >&2
+    exit 1
+  fi
+fi
+if git diff --cached --name-only | grep -E '(^|/)(\.claude/|CLAUDE\.md|\.planning/|graphify-out/)' >/dev/null; then
+  echo "✗ Hay archivos de herramientas de asistencia en el commit. Quitalos del índice." >&2
+  exit 1
+fi
+npm test --silent || { echo "✗ Fallan las pruebas unitarias. Commit cancelado." >&2; exit 1; }

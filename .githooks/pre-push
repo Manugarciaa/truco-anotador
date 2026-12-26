@@ -1,0 +1,10 @@
+#!/bin/sh
+# Bloquea el push directo a main y exige pruebas verdes antes de subir cualquier rama.
+while read local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ] && [ "${ALLOW_MAIN_PUSH:-}" != "1" ]; then
+    echo "✗ Push directo a main bloqueado. Subí tu rama y abrí un Pull Request." >&2
+    echo "  (Única excepción: el primer envío del repositorio, con ALLOW_MAIN_PUSH=1.)" >&2
+    exit 1
+  fi
+done
+npm test --silent || { echo "✗ Fallan las pruebas. Push cancelado." >&2; exit 1; }

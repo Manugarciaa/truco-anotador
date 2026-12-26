@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # El nombre del job ("test") es el que exige la protección de ramas.
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Pruebas unitarias (cálculo de puntos)
+        run: npm test
+      - name: Navegadores para las pruebas de extremo a extremo
+        run: npx playwright install --with-deps chromium webkit
+      - name: Pruebas de extremo a extremo
+        run: npm run test:e2e
